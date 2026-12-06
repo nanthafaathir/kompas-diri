@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191632">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tes Kompas Diri — Kamu lencana yang mana?">
+<meta property="og:description" content="24 situasi, 30 lencana berlambang hewan. Temukan cara khasmu memilih, menjalani, dan menghargai hidup. Gratis, tanpa daftar.">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tes Kompas Diri — Kamu lencana yang mana?">
+<meta name="twitter:description" content="24 situasi, 30 lencana berlambang hewan. Gratis, tanpa daftar.">
+<meta name="description" content="Temukan cara khasmu memilih, menjalani, dan menghargai hidup lewat 24 situasi sederhana. Dapatkan lencana heksagon dan hewan lambangmu. Gratis, tanpa daftar.">
+<title>Kenali Caramu · Tes Kompas Diri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<section id="intro" class="screen active">
+  <div class="hero"><div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Kenali Caramu"><span class="brand-mark">K</span><span>Kenali Caramu</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema">◐ Tema</button>
+    </header>
+    <div class="friend" id="friend" hidden><span id="friendBadge" style="display:contents"></span><span>Temanmu baru dapat <b id="friendName"></b>. Kamu dapat lencana yang mana?</span></div>
+    <div class="orbit" id="orbit" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="eyebrow">A little self-discovery</span>
+      <h1>Setiap orang punya kompas sendiri. Yang mana milikmu?</h1>
+      <p class="lead">Temukan cara khasmu memilih, menjalani, dan menghargai hidup, termasuk caramu memandang uang. Bukan untuk menilai benar atau salah, melainkan untuk mengenal dirimu sedikit lebih dekat.</p>
+      <div class="pills"><span class="pill">24 situasi</span><span class="pill">± 4 menit</span><span class="pill">30 lencana</span><span class="pill">Gratis · tanpa daftar</span></div>
+      <button class="btn primary full" id="startBtn" type="button"><span id="startLabel">Mulai kenali diriku</span><span aria-hidden="true">→</span></button>
+      <div class="center"><button class="link-btn" id="restartLink" type="button" hidden style="color:#d9d4ec">Ulang dari awal</button></div>
+      <p class="disclaimer">Tes refleksi orisinal untuk hiburan dan refleksi diri, bukan tes psikologi. Hasil bukan diagnosis, penilaian kemampuan, atau saran keuangan. <button class="textlink" id="aboutLink1" type="button">Tentang tes ini</button>. Jawabanmu disimpan di perangkat ini agar tes bisa dilanjutkan.</p>
+    </div>
+  </div></div>
+  <div class="wrap intro-bottom">
+    <div class="kicker">30 lencana menunggumu</div>
+    <h2>Yang mana lencanamu?</h2>
+    <p>Setiap tipe punya kekuatan yang layak dibanggakan. Tidak ada yang lebih baik, yang ada hanya gaya yang paling kamu banget.</p>
+  </div>
+  <div class="marquee" id="marquee" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="value-grid">
+      <div class="value-card"><span class="vi" data-k="G" style="background:var(--g)"></span><b>Lencana unik</b><span class="t">Satu dari 30 lencana, lengkap dengan hewan lambang dan kalimat identitasmu.</span></div>
+      <div class="value-card"><span class="vi" data-k="F" style="background:var(--f)"></span><b>Kartu siap pamer</b><span class="t">Ukuran Story dan Feed, tinggal simpan atau bagikan.</span></div>
+      <div class="value-card"><span class="vi" data-k="V" style="background:var(--v)"></span><b>Tanpa dihakimi</b><span class="t">Ini tentang caramu, bukan soal benar atau salah.</span></div>
+    </div>
+  </div>
+  <div class="wrap footer-note">Tes Kompas Diri · Refleksi dari @ekonomiawam<br><button class="textlink" id="aboutLink2" type="button">Tentang tes ini</button></div>
+</section>
+
+<section id="about" class="screen"><div class="wrap about">
+  <div class="quiz-top">
+    <button class="icon-btn" id="aboutBack" type="button" aria-label="Kembali">←</button>
+    <div class="qmeta"><b>Tentang tes ini</b><span>Cara kerja, batas, dan privasi</span></div>
+  </div>
+  <h1>Tes ini jujur tentang dirinya sendiri.</h1>
+  <p class="lead2">Supaya kamu tahu persis apa yang kamu pegang saat membagikan lencanamu.</p>
+  <div class="rc"><small>Apa ini</small><h3>Tes refleksi orisinal</h3><p>Tes Kompas Diri dirancang oleh @ekonomiawam, bukan oleh psikolog. Ini bukan tes psikologi, bukan instrumen baku, dan belum melalui uji validitas atau reliabilitas ilmiah. Anggap saja cermin kecil untuk bercermin, bukan alat ukur.</p></div>
+  <div class="rc"><small>Cara kerjanya</small><h3>24 situasi, 6 kecenderungan</h3><p>Tiap situasi punya enam pilihan, dan tiap pilihan mewakili satu dari enam kecenderungan: Guardian, Architect, Explorer, Free Spirit, Giver, dan Builder. Kecenderungan yang paling sering kamu pilih menjadi tipe utama, yang kedua menjadi sisi pendamping. Enam tipe utama dikali lima sisi pendamping menghasilkan 30 lencana. Kalau jumlah pilihannya sama, yang kamu pilih lebih belakangan yang dipakai.</p></div>
+  <div class="rc"><small>Soal peta hasil</small><h3>Hasilnya relatif</h3><p>Karena tiap situasi memaksamu memilih satu, skor enam kecenderungan saling bergantung. Peta hanya menunjukkan mana yang lebih menonjol dibanding sisi dirimu yang lain. Skornya bukan nilai mutlak dan tidak bisa dibandingkan antarorang.</p></div>
+  <div class="rc"><small>Batasnya</small><h3>Yang tidak bisa disimpulkan</h3><p>Hasil ini bukan diagnosis, bukan penilaian kemampuan atau kondisi finansial, dan bukan ramalan. Kalimat hasilnya sengaja ditulis hangat dan bisa terasa cocok untuk banyak orang. Itu wajar pada tes refleksi, jadi pakai sebagai bahan bercermin, bukan sebagai bukti. Bagian "Di urusan uang" hanya gambaran umum, bukan saran keuangan.</p></div>
+  <div class="rc"><small>Privasi</small><h3>Jawabanmu tidak dikirim ke mana pun</h3><p>Tidak ada akun. Jawabanmu hanya tersimpan di perangkat ini dan bisa kamu hapus kapan saja dari halaman hasil.</p></div>
+  <div class="rc"><small>Satu catatan</small><h3>Kalau terasa berat</h3><p>Kalau urusan uang atau perasaanmu sedang terasa berat, bicaralah dengan penasihat keuangan atau tenaga profesional yang berwenang. Tes ini tidak menggantikan mereka.</p></div>
+  <button class="btn primary full" id="aboutBack2" type="button" style="margin-top:18px">Kembali</button>
+</div></section>
+
+<section id="quiz" class="screen"><div class="wrap quiz-shell">
+  <div class="quiz-top">
+    <button class="icon-btn" id="backBtn" type="button" aria-label="Kembali">←</button>
+    <div class="aura-mini" id="auraMini" aria-hidden="true"></div>
+    <div class="qmeta"><b id="chapterLabel"></b><span id="stepCount"></span></div>
+    <div class="eta" id="eta"></div>
+  </div>
+  <div class="segs" id="segs" role="progressbar" aria-label="Kemajuan tes" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"></div>
+  <div class="qtag" id="questionCategory"></div>
+  <h1 class="question-title" id="questionText"></h1>
+  <p class="question-help">Pilih yang paling kamu banget. Tidak perlu lama-lama mikir, insting pertama biasanya paling jujur.</p>
+  <div class="options" id="options" role="group" aria-label="Pilihan jawaban"></div>
+  <div class="quip" id="quip" aria-live="polite"></div>
+  <div class="nav-row"><button class="link-btn" id="skipBtn" type="button" hidden>Lanjut tanpa mengubah →</button></div>
+</div></section>
+
+<section id="break" class="screen"><div class="wrap break-wrap"><div>
+  <div class="aura-big" id="breakOrb" aria-hidden="true"></div>
+  <div class="kicker" id="breakKick"></div>
+  <h2 id="breakTitle"></h2>
+  <p id="breakText"></p>
+  <div class="teaser"><span id="breakDots" style="display:inline-flex;gap:6px"></span><span id="breakTease"></span></div>
+  <button class="btn primary full" id="breakContinue" type="button">Lanjut →</button>
+</div></div></section>
+
+<section id="loading" class="screen"><div class="wrap loader"><div>
+  <div class="aura-big" id="loadOrb" aria-hidden="true"></div>
+  <h2>Menyusun ceritamu…</h2>
+  <p id="loadingText">Membaca pola pilihanmu.</p>
+  <div class="loadbar"><i></i></div>
+</div></div></section>
+
+<section id="result" class="screen">
+  <div class="result-hero" id="resultHero"><div class="wrap">
+    <span class="pill">Your inner compass</span>
+    <div class="result-badge" id="resultBadge"></div>
+    <h1 class="result-name" id="resultName"></h1>
+    <div class="chips" id="resultTypes"></div>
+    <div class="animal-line" id="animalLine"></div>
+    <div class="result-quote" id="resultQuote"></div>
+    <span class="pill">1 dari 30 lencana kompas diri</span>
+  </div></div>
+  <div class="wrap result-wrap">
+    <div class="rs" id="cardSection">
+      <div class="card-panel">
+        <div class="center"><div class="kicker">Make it yours</div><h2 style="font-size:1.6rem;margin:4px 0 6px">Kartumu sudah jadi.</h2>
+        <p style="font-size:14px;margin:0">Simpan, pamerkan, lalu tantang temanmu menebak tipenya.</p></div>
+        <div class="fmt" role="group" aria-label="Ukuran kartu"><button type="button" data-fmt="story" aria-pressed="true">Story 9:16</button><button type="button" data-fmt="feed" aria-pressed="false">Feed 4:5</button></div>
+        <div class="card-frame" id="cardFrame" data-fmt="story"><img id="cardImage" alt="Kartu hasil Tes Kompas Diri"></div>
+        <div class="share-actions">
+          <button class="btn primary" id="shareBtn" type="button">Bagikan ↗</button>
+          <button class="btn secondary" id="downloadBtn" type="button">Unduh ↓</button>
+        </div>
+        <div class="social-links" id="socialLinks"></div>
+        <div class="center"><button class="link-btn" id="copyTextBtn" type="button">Salin teks untuk caption</button></div>
+        <p class="note center" style="margin-bottom:0">Kalau tombol tidak jalan di perangkatmu, tekan lama gambar kartu lalu pilih “Simpan gambar”.</p>
+      </div>
+    </div>
+
+    <div class="rs">
+      <div class="kicker">A little introduction</div>
+      <h2>Kalau aku memperkenalkan diriku…</h2>
+      <div class="proc"><p id="resultProclamation"></p></div>
+      <div class="stickers" id="strengths"></div>
+      <p id="resultTagline" style="font-size:14px;margin:0"></p>
+    </div>
+
+    <div class="rs">
+      <div class="kicker">Your personality map</div>
+      <h2>Peta kecenderunganmu</h2>
+      <p>Gambaran relatif dari pilihanmu. Sisi tertinggimu jadi patokan penuh. Ini bukan persentase kepribadian atau ukuran kemampuan apa pun.</p>
+      <div class="radar-box" id="radar"></div>
+      <div class="bars" id="bars"></div>
+      <div class="trail" id="trail" aria-hidden="true"></div>
+      <p class="note">Jejak jawabanmu, dari situasi pertama sampai terakhir.</p>
+    </div>
+
+    <div class="rs">
+      <div class="kicker">Look a little closer</div>
+      <h2>Ada beberapa hal tentangmu.</h2>
+      <div class="rc"><small>Kekuatan yang mungkin kamu bawa</small><h3>Green flag-mu</h3><p id="resultStrength"></p></div>
+      <div class="rc"><small>Yang mungkin jarang disadari orang</small><h3>Plot twist tentangmu</h3><p id="resultHidden"></p></div>
+      <div class="rc"><small>Satu hal kecil untuk dicoba</small><h3>Side quest minggu ini</h3><p id="resultTry"></p></div>
+      <div class="rc"><small>Gambaran umum, bukan saran keuangan</small><h3>Di urusan uang</h3><p id="resultMoney"></p></div>
+    </div>
+
+    <div class="rs">
+      <div class="kicker">Better together</div>
+      <h2>Tipe yang melengkapimu</h2>
+      <div class="duo"><span id="duoBadge" style="display:contents"></span><div><h3 id="duoTitle"></h3><p id="duoText"></p></div></div>
+    </div>
+
+    <div class="closing">
+      <h3>Tidak ada satu cara yang paling benar.</h3>
+      <p>Hasil ini adalah potret kecil dari pilihanmu hari ini. Kamu tetap punya ruang untuk berubah, belajar, dan menjadi versi dirimu yang berikutnya.</p>
+    </div>
+
+    <div class="challenge">
+      <h2>Tantang temanmu.</h2>
+      <p>Kirim tautan tes ini dan lihat mereka dapat tipe apa. Tautannya otomatis memberi tahu mereka hasilmu.</p>
+      <div class="share-actions">
+        <button class="btn white" id="copyLinkBtn" type="button">Salin tautan</button>
+        <a class="btn primary" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">Kirim via WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn secondary" id="retakeBtn" type="button">Ulangi tes</button>
+      <button class="btn secondary" id="clearBtn" type="button">Hapus jawaban tersimpan</button>
+    </div>
+    <details class="gallery"><summary>Lihat 30 lencana kompas diri</summary><div class="gallery-grid" id="galleryGrid"></div></details>
+    <div class="footer-note">Tes Kompas Diri · Refleksi, bukan label permanen.<br><button class="textlink" id="aboutLink3" type="button">Tentang tes ini</button></div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
